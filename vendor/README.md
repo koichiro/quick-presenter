@@ -9,7 +9,7 @@ URL drop hooks. Its upstream license remains in `winit/LICENSE`.
 
 ## Slint backend migration
 
-Quick Presenter uses the published `i-slint-backend-winit` 1.19.0 crate.
+Quick Presenter uses the published `i-slint-backend-winit` 1.19.1 crate.
 The former Slint 1.18.1 backend override has been removed. Slint 1.19.0 includes
 stale native menu event rejection, macOS hidden-window frame reset, early native
 window icon assignment, and one-time Linux activation token consumption.
