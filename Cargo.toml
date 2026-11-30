@@ -46,7 +46,7 @@ if-addrs = "0.15"
 qrcode = { version = "0.14", default-features = false }
 webbrowser = "1.2"
 chrono = "0.4"
-notify = "8.2"
+notify = "9.0"
 tracing = "0.1"
 tracing-appender = "0.2"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
