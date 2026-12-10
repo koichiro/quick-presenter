@@ -2477,22 +2477,28 @@ export component AudienceWindow inherits Window {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             clip: true;
-            for comment in root.audience-comments: Text {
-                property <length> outline-width: 2px * parent.canvas-scale;
-                // Leave room on both sides so the text box does not clip the outline.
-                x: comment.x * parent.canvas-scale * 1px - self.outline-width;
-                y: comment.y * parent.canvas-scale * 1px;
-                width: (comment.width + 1) * parent.canvas-scale * 1px + 2 * self.outline-width;
-                height: 48px * parent.canvas-scale;
-                text: comment.text;
-                color: white;
-                stroke: black;
-                stroke-width: self.outline-width;
-                stroke-style: outside;
-                horizontal-alignment: center;
-                font-size: 32px * parent.canvas-scale;
-                font-weight: 700;
-                wrap: no-wrap;
+            for comment in root.audience-comments: flowing-comment := Rectangle {
+                property <float> canvas-scale: parent.canvas-scale;
+                property <length> horizontal-inset: 8px * self.canvas-scale;
+                x: comment.x * self.canvas-scale * 1px - self.horizontal-inset;
+                y: comment.y * self.canvas-scale * 1px;
+                width: (comment.width + 1) * self.canvas-scale * 1px + 2 * self.horizontal-inset;
+                height: 48px * self.canvas-scale;
+                // Keep the text readable over bright slides even at small window sizes.
+                background: #000000cc;
+                border-radius: self.horizontal-inset;
+
+                Text {
+                    x: flowing-comment.horizontal-inset;
+                    width: parent.width - 2 * self.x;
+                    height: parent.height;
+                    text: comment.text;
+                    color: white;
+                    horizontal-alignment: center;
+                    font-size: 32px * flowing-comment.canvas-scale;
+                    font-weight: 700;
+                    wrap: no-wrap;
+                }
             }
         }
         if !root.black-screen-active: Rectangle {

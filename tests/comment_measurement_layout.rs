@@ -2,7 +2,7 @@ use std::rc::Rc;
 
 use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
 use slint::platform::{Platform, WindowAdapter};
-use slint::ComponentHandle;
+use slint::{ComponentHandle, Image, LogicalSize, Rgb8Pixel, SharedPixelBuffer, VecModel};
 
 slint::include_modules!();
 
@@ -36,5 +36,49 @@ fn persistent_presenter_measures_new_comments_after_audience_hide_and_show() {
         assert_eq!(presenter.get_comment_measure_width(), short_width);
         presenter.set_comment_measure_text("Hello 世界 Hello 世界".into());
         assert_eq!(presenter.get_comment_measure_width(), long_width);
+    }
+}
+
+#[test]
+fn scrolling_comment_is_legible_on_light_and_dark_slides_in_a_small_window() {
+    slint::platform::set_platform(Box::new(MeasurementPlatform)).unwrap();
+    let presenter = PresenterWindow::new().unwrap();
+    let audience = AudienceWindow::new().unwrap();
+    presenter.show().unwrap();
+    audience.show().unwrap();
+    audience.window().set_size(LogicalSize::new(800.0, 450.0));
+
+    let text = "おはよう";
+    presenter.set_comment_measure_text(text.into());
+    audience.set_audience_comments(
+        Rc::new(VecModel::from(vec![CommentOverlayItem {
+            text: text.into(),
+            x: 256.0,
+            y: 48.0,
+            width: presenter.get_comment_measure_width(),
+        }]))
+        .into(),
+    );
+
+    for shade in [255, 0] {
+        let mut slide = SharedPixelBuffer::<Rgb8Pixel>::new(16, 9);
+        slide.make_mut_slice().fill(Rgb8Pixel {
+            r: shade,
+            g: shade,
+            b: shade,
+        });
+        audience.set_page_image(Image::from_rgb8(slide));
+        let snapshot = audience.window().take_snapshot().unwrap();
+        assert_eq!((snapshot.width(), snapshot.height()), (800, 450));
+        let pixel = |x: usize, y: usize| snapshot.as_slice()[y * 800 + x];
+
+        // At this canvas scale, the text starts at x=160 with five pixels of
+        // horizontal backing on each side. Sample the left padding at midline.
+        assert!(pixel(157, 45).r <= 64, "comment needs a dark backing");
+        assert_eq!(pixel(150, 45).r, shade, "slide outside the comment");
+        assert!(
+            (33..57).any(|y| (160..212).any(|x| pixel(x, y).r > 240)),
+            "white glyphs should be visible over slide shade {shade}"
+        );
     }
 }
