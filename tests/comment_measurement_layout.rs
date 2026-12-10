@@ -72,13 +72,16 @@ fn scrolling_comment_is_legible_on_light_and_dark_slides_in_a_small_window() {
         assert_eq!((snapshot.width(), snapshot.height()), (800, 450));
         let pixel = |x: usize, y: usize| snapshot.as_slice()[y * 800 + x];
 
-        // At this canvas scale, the text starts at x=160 with five pixels of
-        // horizontal backing on each side. Sample the left padding at midline.
-        assert!(pixel(157, 45).r <= 64, "comment needs a dark backing");
-        assert_eq!(pixel(150, 45).r, shade, "slide outside the comment");
+        // The glyphs start near x=160. The nearby slide should stay visible.
+        assert_eq!(pixel(157, 32).r, shade, "slide next to the comment");
+        assert_eq!(pixel(170, 58).r, shade, "slide beneath the glyphs");
+        let contrasting_pixels = (32..58)
+            .flat_map(|y| (158..240).map(move |x| pixel(x, y).r))
+            .filter(|&red| if shade == 255 { red < 96 } else { red > 240 })
+            .count();
         assert!(
-            (33..57).any(|y| (160..212).any(|x| pixel(x, y).r > 240)),
-            "white glyphs should be visible over slide shade {shade}"
+            contrasting_pixels > 20,
+            "comment should contrast against slide shade {shade}"
         );
     }
 }
