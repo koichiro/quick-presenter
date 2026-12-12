@@ -2478,15 +2478,14 @@ export component AudienceWindow inherits Window {
             y: (parent.height - self.height) / 2;
             clip: true;
             for comment in root.audience-comments: Text {
-                property <length> outline-width: 2px * parent.canvas-scale;
-                // Leave room on both sides so the text box does not clip the outline.
+                property <length> outline-width: max(1.5px, 2.75px * parent.canvas-scale);
                 x: comment.x * parent.canvas-scale * 1px - self.outline-width;
                 y: comment.y * parent.canvas-scale * 1px;
                 width: (comment.width + 1) * parent.canvas-scale * 1px + 2 * self.outline-width;
                 height: 48px * parent.canvas-scale;
                 text: comment.text;
                 color: white;
-                stroke: black;
+                stroke: #000000e6;
                 stroke-width: self.outline-width;
                 stroke-style: outside;
                 horizontal-alignment: center;
