@@ -2477,21 +2477,29 @@ export component AudienceWindow inherits Window {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             clip: true;
-            for comment in root.audience-comments: Text {
-                property <length> outline-width: max(1.5px, 2.75px * parent.canvas-scale);
-                x: comment.x * parent.canvas-scale * 1px - self.outline-width;
-                y: comment.y * parent.canvas-scale * 1px;
-                width: (comment.width + 1) * parent.canvas-scale * 1px + 2 * self.outline-width;
-                height: 48px * parent.canvas-scale;
-                text: comment.text;
-                color: white;
-                stroke: #000000e6;
-                stroke-width: self.outline-width;
-                stroke-style: outside;
-                horizontal-alignment: center;
-                font-size: 32px * parent.canvas-scale;
-                font-weight: 700;
-                wrap: no-wrap;
+            for comment in root.audience-comments: Rectangle {
+                property <float> comment-scale: parent.canvas-scale;
+                property <length> outline-width: max(1.25px, 1.85px * self.comment-scale);
+                property <length> halo-width: self.outline-width + max(1px, 1.5px * self.comment-scale);
+                x: comment.x * self.comment-scale * 1px - self.halo-width;
+                y: comment.y * self.comment-scale * 1px;
+                width: (comment.width + 1) * self.comment-scale * 1px + 2 * self.halo-width;
+                height: 48px * self.comment-scale;
+
+                // Draw the lighter outer stroke first to soften the edge of the outline.
+                for outer in [true, false]: Text {
+                    width: parent.width;
+                    height: parent.height;
+                    text: comment.text;
+                    color: white;
+                    stroke: outer ? #00000038 : #000000bd;
+                    stroke-width: outer ? parent.halo-width : parent.outline-width;
+                    stroke-style: outside;
+                    horizontal-alignment: center;
+                    font-size: 32px * parent.comment-scale;
+                    font-weight: 700;
+                    wrap: no-wrap;
+                }
             }
         }
         if !root.black-screen-active: Rectangle {
