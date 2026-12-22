@@ -2,11 +2,38 @@
 
 ## 3.0.0 — Unreleased
 
-The final release is in preparation. The v3 feature set is introduced in
-[3.0.0-rc.1](#300-rc1--2026-11-22) below; final package qualification, security
-disposition, and Store availability are tracked separately in the
-[release checklist](docs/releases/V3_0_0_RC1.md). RC1 validation and risk
-acceptance do not qualify the eventual final artifacts.
+### Added
+
+- Host optional Audience Live sessions with a QR code, reactions, comments,
+  participant count, and presenter history. Host on a local network or connect
+  through a configured Relay Protocol 1 service. PDF playback continues
+  independently of audience connectivity.
+- Show scrolling comments or stacked bubbles over the presentation, with
+  independent controls, pause and resume, and a local comment log. An
+  experimental sticky QR code can keep the join link visible on slides.
+
+### Changed
+
+- Rename Slide Window to **Audience Window**. Existing keyboard shortcuts,
+  startup settings, and Control Protocol v1 remain compatible.
+- Upgrade Slint to 1.19.1 and retain the upstream window and menu fixes
+  introduced in RC1.
+
+### Fixed
+
+- Improve scrolling comment readability on bright slides with a stronger
+  outline.
+- Preserve relay room recovery and pending shutdown across restarts.
+- Keep About license text accessible on smaller windows and fit the Windows
+  presenter to the taskbar-free work area at scaled display settings.
+
+### Security and distribution
+
+- Update bundled PDFium to **chromium/8218** and update Rust dependencies,
+  including serde_json advisory fixes.
+- The GitHub release packages are the macOS Developer ID DMG and Ubuntu amd64
+  DEB. Mac App Store and Microsoft Store availability follow their respective
+  review and rollout schedules.
 
 ## [3.0.0-rc.1](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0-rc.1) — 2026-11-22
 

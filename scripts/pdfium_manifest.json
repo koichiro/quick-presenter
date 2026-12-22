@@ -1,24 +1,24 @@
 {
-  "version": "chromium/8165",
-  "base_url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8165",
+  "version": "chromium/8218",
+  "base_url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8218",
   "assets": {
     "pdfium-linux-arm64.tgz": {
-      "sha256": "338f5dcc907a20331812ae8ab01b16ff18966f4a247d790c8ad8fb49029d768b"
+      "sha256": "5acb4dcb2110d5e9fbaea2c8ce2b604418e3ad3a2ca56802a880ae47856d3f4a"
     },
     "pdfium-linux-x64.tgz": {
-      "sha256": "ba7865e16c0271daab75256790be06c26272190afe6e2a70eae0bb39bb99089c"
+      "sha256": "56a043d7a70a28d990a6dad6a72c84f7587d41c5ed763c830da58e06e3fcbc3b"
     },
     "pdfium-mac-arm64.tgz": {
-      "sha256": "112e74d717f3e0310273b70f3c8780e8a61ff11b34834124465c8305c841d350"
+      "sha256": "2252fbdd084c6691da6b53629c2c512fcbe04cd20baae1eae3c4fb573e59f18f"
     },
     "pdfium-mac-x64.tgz": {
-      "sha256": "07285915b564e46a432a9909dbc1f15892885ca6489e3faeefc70dee77ed371a"
+      "sha256": "29112f4f2ea351b8285ca62dacbcbd825f184f914cbe8486b1de4a4c85013082"
     },
     "pdfium-win-x64.tgz": {
-      "sha256": "ca7338ae7779b8b1b82f4580305c4d762d214f8df1d54b47647fe3cc75989ded"
+      "sha256": "b2618ee0062c49b784d42457f8ec9a7fa600f2068f3a3da29abed81966eae6ec"
     },
     "pdfium-win-x86.tgz": {
-      "sha256": "fc697d735516b2dd408072ecdd808a67e12c6402f3e762299015da1d81142986"
+      "sha256": "eb885c39a8eb766e0e6d5a1281b377650bb46498c258cea7c1d7e5a116792d75"
     }
   }
 }
