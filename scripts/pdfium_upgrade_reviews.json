@@ -19,5 +19,26 @@
     "baseline": "chromium/8111",
     "candidate": "chromium/8165",
     "rationale": "Reviewed all 18 changed demo renders: maximum channel delta 1/255 and changed pixel fraction below 0.1%; both old and new demo RGBA hashes are byte-identical to the separately reviewed macOS ARM64 output. Full text, notes, dimensions, repeated/backward rendering, invalid inputs and lifecycle checks match; 476 Rust tests pass with each native build. Accept only this exact gradient rounding evidence. No latency regression or license/build-profile change was observed."
+  },
+  {
+    "fingerprint": "ccdf2aa0614497e5b20db1cc87e3a3a4c2297f9957cc5640dc465fbec18276d0",
+    "platform": "macOS ARM64",
+    "baseline": "chromium/8165",
+    "candidate": "chromium/8218",
+    "rationale": "Reviewed the macOS ARM64 evidence from compatibility run 50971240633. Pixels, dimensions, extracted text, notes, repeatability and lifecycle results match across all nine fixtures. The only build flag change is enable_rust=true, consistent with upstream Rust PNG support; V8 and XFA remain disabled. The archive adds Brotli, libyuv and Rust Standard Library notices, removes the libpng notice and updates the zlib notice. The packaging scripts retain the complete upstream notice directory and the SBOM inventories the notice files. This record accepts the exact host evidence. Signed and installed packages still require their own qualification."
+  },
+  {
+    "fingerprint": "96f61e5ee7afcbed568e0870042231bf77889b9c9a23d275ba0c4c758e777cb4",
+    "platform": "Linux x64",
+    "baseline": "chromium/8165",
+    "candidate": "chromium/8218",
+    "rationale": "Reviewed the Linux x64 evidence from compatibility run 50971240633. Pixels, dimensions, extracted text, notes, repeatability and lifecycle results match across all nine fixtures. The only build flag change is enable_rust=true, consistent with upstream Rust PNG support; V8 and XFA remain disabled. The archive adds Brotli, libyuv and Rust Standard Library notices, removes the libpng notice and updates the zlib notice. The packaging scripts retain the complete upstream notice directory and the SBOM inventories the notice files. This record accepts the exact host evidence. Signed and installed packages still require their own qualification."
+  },
+  {
+    "fingerprint": "1854605a98e90a7fb5d5af88447e1113db8050fb14e869882f04ba01916d6376",
+    "platform": "Windows x64",
+    "baseline": "chromium/8165",
+    "candidate": "chromium/8218",
+    "rationale": "Reviewed the Windows x64 evidence from compatibility run 50971240633. Pixels, dimensions, extracted text, notes, repeatability and lifecycle results match across all nine fixtures. The only build flag change is enable_rust=true, consistent with upstream Rust PNG support; V8 and XFA remain disabled. The archive adds Brotli, libyuv and Rust Standard Library notices, removes the libpng notice and updates the zlib notice. The packaging scripts retain the complete upstream notice directory and the SBOM inventories the notice files. This record accepts the exact host evidence. Signed and installed packages still require their own qualification."
   }
 ]
