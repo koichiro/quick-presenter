@@ -31,10 +31,10 @@ with a QR code and send reactions and comments that appear over your slides.
 Use local LAN hosting or configure a compatible remote relay. PDF playback,
 presenter notes, and the existing `qp` CLI remain at the center of the app.
 
-**Release status:** [v3.0.0 RC1](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0-rc.1)
-is available for testing; the final v3.0.0 release is still in preparation.
-RC1 provides a macOS Apple Silicon DMG and an Ubuntu amd64 DEB. Store updates
-follow separately; check the installed version before using v3 features.
+**Release status:** [v3.0.0](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0)
+is the stable GitHub release for macOS Apple silicon (DMG) and Ubuntu amd64 (DEB).
+Mac App Store and Microsoft Store updates follow their own review and rollout
+schedules. Check your installed version for Audience Live support.
 See the [changelog](CHANGELOG.md) for changes and release limitations.
 
 ## Audience Live in v3.0.0
@@ -132,10 +132,10 @@ Use the package for your platform:
 | Windows x64 | Install from [Microsoft Store](https://apps.microsoft.com/detail/9N913S9NJ6D1). | Registered `qp.exe` app execution alias |
 | Ubuntu x64 | Install the released `quick-presenter_<version>_amd64.deb` from [GitHub Releases](https://github.com/koichiro/quick-presenter/releases). | `/usr/bin/qp` |
 
-Mac App Store versions before 2.5.0 do not provide CLI control. A GitHub release
-alone does not establish Store availability; the v3.0.0 RC1 downloads above are separate from
-the Store channels. Windows MSI, direct MSIX, and raw
-CI executables are validation artifacts, not supported public downloads.
+Mac App Store versions before 2.5.0 do not provide CLI control. GitHub and the
+stores distribute their builds on separate schedules. Microsoft Store is the
+supported Windows channel. Windows MSI, direct MSIX, and raw CI executables
+are validation artifacts.
 
 Launch the installed app and choose **Open**, or drop a PDF onto its presenter
 or audience window. On macOS, install the app before using PDF drag and drop:
@@ -316,7 +316,7 @@ GUI and its `qp` CLI. On Windows, run only one GUI per OS user so control reques
 cannot target a different instance. It does not turn an unsigned development
 build into a qualified signed or Store-installed package.
 
-`main` is the v3.0.0 development stream; `v2.5` preserves the maintenance
+`main` is the 3.0.x development stream; `v2.5` preserves the maintenance
 line at `a930165` before the v3 integration. Target maintenance fixes at `v2.5`
 and forward-port applicable fixes to `main`. The former `v3.0.0` branch is no
 longer the integration target.
@@ -324,7 +324,8 @@ longer the integration target.
 Audience Live adds optional local and relay sessions alongside PDF playback.
 See [Local Audience Sessions](docs/AUDIENCE_LOCAL.md),
 [relay configuration](docs/AUDIENCE_RELAY.md), and the
-[v3.0.0 RC1 release checklist](docs/releases/V3_0_0_RC1.md).
+[v3.0.0 release notes](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0).
+The [RC1 checklist](docs/releases/V3_0_0_RC1.md) records prerelease verification.
 
 ## Contributing
 

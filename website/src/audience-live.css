@@ -41,8 +41,7 @@
 
 :is(.live-page, .homepage) [hidden] { display: none !important; }
 .live-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-.live-badges span, .live-beta { color: var(--accent-strong); background: var(--accent-soft); padding: 5px 10px; border-radius: 5px; font-size: .875rem; font-weight: 700; }
-.live-beta { display: inline-block; }
+.live-badges span { color: var(--accent-strong); background: var(--accent-soft); padding: 5px 10px; border-radius: 5px; font-size: .875rem; font-weight: 700; }
 .live-demo { margin: 24px 0; min-width: 0; }
 .live-demo img { width: 100%; height: auto; border-radius: 8px; }
 .live-demo figcaption { margin-top: 18px; }
