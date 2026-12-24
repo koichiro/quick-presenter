@@ -886,6 +886,23 @@ fn request_app_quit(windows: &AppWindowRefs) {
 }
 
 fn wire_application_menu_and_close_requests(windows: &AppWindows) {
+    const PRIVACY_POLICY_URL: &str = "https://quickpresenter.com/privacy/";
+    let presenter = windows.presenter.as_weak();
+    windows.presenter.on_open_privacy_policy(move || {
+        let presenter = presenter.clone();
+        std::thread::spawn(move || {
+            if let Err(error) = browser::open_join_url(PRIVACY_POLICY_URL) {
+                tracing::warn!(%error, "Privacy policy browser activation failed");
+                let _ = presenter.upgrade_in_event_loop(move |presenter| {
+                    presenter.set_about_visible(false);
+                    presenter.set_status_text(
+                        format!("Cannot open your browser. Visit {PRIVACY_POLICY_URL} manually.")
+                            .into(),
+                    );
+                });
+            }
+        });
+    });
     let refs = windows.refs();
     windows
         .presenter
