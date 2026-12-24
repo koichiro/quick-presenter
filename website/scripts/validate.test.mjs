@@ -630,6 +630,8 @@ test('localized setup pages distinguish install channels and include Relay ticke
     const audience = await readFile(join(dist, prefix, 'audience-live/index.html'), 'utf8');
     const setup = audience.match(/<ol class="live-setup">([\s\S]*?)<\/ol>/)[1];
     const activation = setup.indexOf(`help?lang=${locale}#ticket-setup`);
+    const officialOnly = locale === 'ja' ? 'Official Relayを使う場合のみ' : 'Official Relay only';
+    assert.ok(setup.includes(officialOnly));
     assert.ok(activation > setup.indexOf('Import settings'));
     assert.ok(activation < setup.indexOf('Audience Live ON'));
     assert.ok(audience.includes(`href="https://shop.quickpresenter.com/?lang=${locale}"`));
