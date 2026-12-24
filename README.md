@@ -132,8 +132,10 @@ Use the package for your platform:
 | Windows x64 | Install from [Microsoft Store](https://apps.microsoft.com/detail/9N913S9NJ6D1). | Registered `qp.exe` app execution alias |
 | Ubuntu x64 | Install the released `quick-presenter_<version>_amd64.deb` from [GitHub Releases](https://github.com/koichiro/quick-presenter/releases). | `/usr/bin/qp` |
 
-Mac App Store versions before 2.5.0 do not provide CLI control. GitHub and the stores distribute their builds on separate schedules.
-Microsoft Store is the supported Windows channel.
+Mac App Store versions before 2.5.0 do not provide CLI control. GitHub and the
+stores distribute their builds on separate schedules. Microsoft Store is the
+supported Windows channel. Windows MSI, direct MSIX, and raw CI executables
+are validation artifacts.
 
 Launch the installed app and choose **Open**, or drop a PDF onto its presenter
 or audience window. On macOS, install the app before using PDF drag and drop:
