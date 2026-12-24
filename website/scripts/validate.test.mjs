@@ -606,8 +606,9 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     for (const asset of ['interactive-ai-short.mp4', 'agentic-presentation-demo.mp4', 'kokoro-demo.mp4']) {
       assert.ok(html.includes(asset));
     }
-    assert.match(html, /Stable v2\.5\.0/);
-    assert.match(html, /releases\/tag\/v3\.0\.0-rc\.1/);
+    assert.match(html, /Stable v3\.0\.0/);
+    assert.match(html, /releases\/tag\/v3\.0\.0"/);
+    assert.doesNotMatch(html, /releases\/tag\/v3\.0\.0-rc\.1/);
     assert.match(html, /Ubuntu amd64/);
     assert.match(html, /Apple Silicon/);
     assert.match(html, /Official Relay · Open Beta/);
