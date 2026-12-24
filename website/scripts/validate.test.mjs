@@ -611,10 +611,29 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     assert.doesNotMatch(html, /releases\/tag\/v3\.0\.0-rc\.1/);
     assert.match(html, /Ubuntu amd64/);
     assert.match(html, /Apple Silicon/);
-    assert.match(html, /Official Relay · Open Beta/);
+    assert.match(html, /releases\/download\/v3\.0\.0\/QuickPresenter-3\.0\.0\.dmg/);
+    assert.match(html, /releases\/download\/v3\.0\.0\/quick-presenter_3\.0\.0_amd64\.deb/);
+    assert.doesNotMatch(html, /quick-presenter\/(?:blob|tree)\/v2\.5\.0\//);
     assert.match(html, /GPL-3\.0-only/);
     assert.match(html, /Apache-2\.0/);
     assert.doesNotMatch(html, /href="https:\/\/shop\./);
+  }
+});
+
+test('localized setup pages distinguish install channels and include Relay ticket activation', async () => {
+  for (const locale of ['en', 'ja']) {
+    const prefix = locale === 'ja' ? 'ja/' : '';
+    const guide = await readFile(join(dist, prefix, 'guides/interactive-ai/index.html'), 'utf8');
+    assert.match(guide, /3\.0\.0/);
+    assert.match(guide, /2\.5\.0/);
+    assert.match(guide, /blob\/[0-9a-f]{40}\/docs\/CLI\.md#installation/);
+    const audience = await readFile(join(dist, prefix, 'audience-live/index.html'), 'utf8');
+    const setup = audience.match(/<ol class="live-setup">([\s\S]*?)<\/ol>/)[1];
+    const activation = setup.indexOf(`help?lang=${locale}#ticket-setup`);
+    assert.ok(activation > setup.indexOf('Import settings'));
+    assert.ok(activation < setup.indexOf('Audience Live ON'));
+    assert.ok(audience.includes(`href="https://shop.quickpresenter.com/?lang=${locale}"`));
+    assert.doesNotMatch(audience, /href="https:\/\/shop\.quickpresenter\.com\/"/);
   }
 });
 
