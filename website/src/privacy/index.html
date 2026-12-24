@@ -37,15 +37,15 @@
       <section class="policy-hero" aria-labelledby="policy-title">
         <p class="eyebrow">Privacy Policy</p>
         <h1 id="policy-title">Quick Presenter Privacy Policy</h1>
-        <p class="hero-subtitle">Effective date: October 1, 2026</p>
+        <p class="hero-subtitle">Last updated: December 24, 2026</p>
       </section>
 
       <article class="policy-content">
         <section>
           <h2>Summary</h2>
           <p>
-            Quick Presenter is a local PDF presentation tool. It does not
-            collect, transmit, sell, or share personal information.
+            Quick Presenter plays PDFs locally. Audience Live is optional and adds
+            network communication when the presenter starts a session.
           </p>
           <p>
             PDF files selected by the user are opened and processed locally on
@@ -58,9 +58,9 @@
         <section>
           <h2>Accounts, Advertising, and Analytics</h2>
           <p>
-            Quick Presenter does not require an account or login. The app does
-            not include advertising, tracking, behavioral analytics, or custom
-            in-app telemetry.
+            PDF playback and local-network Audience Live require no account.
+            The app has no advertising, tracking, behavioral analytics, or
+            custom in-app telemetry.
           </p>
         </section>
 
@@ -79,6 +79,36 @@
           <p>
             File paths are stored as plain text in the platform configuration
             directory. Use File &gt; Clear Recent Files to remove the saved list.
+          </p>
+        </section>
+
+        <section>
+          <h2>Audience Live</h2>
+          <p>
+            In local mode, attendees connect to the presenter's device over
+            the local network. Reactions and comments go to that device.
+            The presenter can end the session with Audience Live OFF.
+          </p>
+          <p>
+            While Audience Live is active, Quick Presenter stores accepted
+            comments on the presenter's device with the submitted name, if any,
+            and session-local identifiers and timestamps. The app retains at
+            most two comment log files of up to 10 MiB each. The presenter can
+            quit the app and delete <code>audience-comments.jsonl</code> and
+            <code>audience-comments.jsonl.1</code> from the app's log directory.
+            The app does not upload those log files.
+          </p>
+          <p>
+            When a presenter imports Relay settings and starts Audience Live,
+            the app sends room requests and authentication information to the
+            configured Relay service. That service forwards audience reactions
+            and comments to the presenter. Official Relay routes message
+            contents without keeping a message history. It retains ticket,
+            room and operational records to authorize access, recover sessions,
+            prevent reuse and troubleshoot the service. The
+            <a href="https://shop.quickpresenter.com/privacy?lang=en">Official Relay
+            Privacy Policy</a> describes account and service data, retention
+            and privacy requests. Self-hosted Relay services have their own policies.
           </p>
         </section>
 

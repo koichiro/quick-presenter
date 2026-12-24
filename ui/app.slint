@@ -992,6 +992,7 @@ export component PresenterWindow inherits Window {
     property <float> safe-next-page-aspect-ratio: root.next-page-aspect-ratio > 0 ? root.next-page-aspect-ratio : 16.0 / 9.0;
 
     callback open-pdf();
+    callback open-privacy-policy();
     callback open-recent-file(int);
     callback clear-recent-files();
     callback previous-page();
@@ -2209,6 +2210,11 @@ export component PresenterWindow inherits Window {
                 HorizontalBox {
                     height: 36px;
                     alignment: end;
+
+                    Button {
+                        text: "Privacy Policy";
+                        clicked => { root.open-privacy-policy(); }
+                    }
 
                     Button {
                         text: "Close";
