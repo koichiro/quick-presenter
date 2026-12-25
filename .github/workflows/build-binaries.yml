@@ -992,6 +992,22 @@ jobs:
             throw "Store MSIX unpack failed with exit code $LASTEXITCODE"
           }
 
+          # The MSIX manifest cannot declare Win32 process DPI awareness.
+          # Check resource #1 in the packaged presenter executable.
+          $mtPath = Join-Path (Split-Path -Parent $makeAppxPath) 'mt.exe'
+          $exeManifest = Join-Path $env:RUNNER_TEMP 'quick-presenter-store-win32.manifest'
+          $guiPath = Join-Path $extractDir 'quick-presenter.exe'
+          & $mtPath "-inputresource:$guiPath;#1" "-out:$exeManifest"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not extract the packaged presenter's Win32 manifest"
+          }
+          [xml]$dpiManifest = Get-Content -LiteralPath $exeManifest -Raw
+          $dpiNamespaces = [System.Xml.XmlNamespaceManager]::new($dpiManifest.NameTable)
+          $dpiNamespaces.AddNamespace('dpi', 'http://schemas.microsoft.com/SMI/2016/WindowsSettings')
+          $dpiSetting = $dpiManifest.SelectSingleNode('//dpi:dpiAwareness', $dpiNamespaces)
+          if ($null -eq $dpiSetting -or ($dpiSetting.InnerText.Split(',')[0].Trim() -ne 'PerMonitorV2')) {
+            throw "The packaged presenter must declare PerMonitorV2 as its preferred DPI awareness"
+          }
           $manifest = Join-Path $extractDir 'AppxManifest.xml'
           $exe = Join-Path $extractDir 'quick-presenter.exe'
           $pdfiumDir = Join-Path $extractDir 'pdfium'

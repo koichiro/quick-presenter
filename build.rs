@@ -18,9 +18,10 @@ fn main() {
 
     println!("cargo:rerun-if-changed=assets/icons/windows/quick-presenter.ico");
     println!("cargo:rerun-if-changed=ui/app.slint");
+    println!("cargo:rerun-if-changed=packaging/windows/quick-presenter.manifest");
 
     if std::env::var_os("CARGO_CFG_WINDOWS").is_some() {
-        embed_windows_icon();
+        embed_windows_resources();
     }
 }
 
@@ -194,11 +195,12 @@ fn linux_slint_source() -> std::path::PathBuf {
     generated_path
 }
 
-fn embed_windows_icon() {
+fn embed_windows_resources() {
     winresource::WindowsResource::new()
         .set_icon("assets/icons/windows/quick-presenter.ico")
+        .set_manifest(include_str!("packaging/windows/quick-presenter.manifest"))
         .compile()
-        .expect("failed to embed Windows application icon");
+        .expect("failed to embed Windows application resources");
 }
 
 fn build_documents_bridge() {
