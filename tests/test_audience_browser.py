@@ -197,6 +197,25 @@ reactions.elements.get('body').onkeydown({key: 'Enter', preventDefault() {}});
 assert.equal(reactions.socket().sent.length, 1);
 """)
 
+    def test_missing_welcome_times_out_and_allows_reconnect(self):
+        self.run_js(r"""
+const c = await client();
+const stalled = c.socket();
+c.open();
+const [timer] = c.timers.values();
+assert.equal(timer.delay, 10000);
+timer.callback();
+assert.equal(stalled.readyState, 3);
+assert.match(c.elements.get('status').textContent, /Connection timed out/);
+assert.equal(c.elements.get('retry').hidden, false);
+assert(c.elements.get('send-comment').disabled);
+c.elements.get('retry').onclick();
+assert.notEqual(c.socket(), stalled);
+c.welcome();
+assert.equal(c.timers.size, 0);
+assert.equal(c.elements.get('send-comment').disabled, false);
+""")
+
     def test_unavailable_state_disables_and_resume_enables_controls(self):
         self.run_js(r"""
 const c = await client(); c.welcome(['reactions','comments','future'], false);
@@ -235,13 +254,22 @@ assert.equal(new TextEncoder().encode(c.socket().sent[1].handle).length, 128);
 for (const [body, handle] of [
   ['x'.repeat(201), 'Name'], ['😀'.repeat(201), 'Name'],
   ['Hello', 'x'.repeat(33)], ['Hello', '🦀'.repeat(33)],
-  ['', 'Name'], [' \t\r\n\u2003\u00a0', 'Name']
+  ['', 'Name'], [' \t\r\n\u2003\u00a0\u0085', 'Name'],
+  ['Hello\u0000', 'Name'], ['Hi', 'Name\u007f'], ['\ud800', 'Name']
 ]) {
   const c = await client(); c.welcome(); c.submit(body, handle);
   assert.equal(c.socket().sent.length, 1);
   assert.equal(c.validityReports(), 1);
   assert.equal(c.elements.get('send-comment').disabled, false);
 }
+""")
+
+    def test_bom_matches_local_server_as_non_whitespace(self):
+        self.run_js(r"""
+const c = await client(); c.welcome();
+c.submit('\ufeff');
+assert.equal(c.validityReports(), 0);
+assert.equal(c.socket().sent[1].body, '\ufeff');
 """)
 
     def test_correcting_input_clears_custom_validity_and_allows_empty_handle(self):
@@ -414,7 +442,8 @@ const {createHash}=require('node:crypto');
 for (const [file,hash] of Object.entries(manifest.sha256))
   assert.equal(createHash('sha256').update(fs.readFileSync('assets/audience/'+file)).digest('hex'),hash);
 assert.match(html,/value="Anonymous"/);
-assert.match(html,/Enter to send · Shift\+Enter for a new line/);
+assert.match(html,/<p id="comment-help">Use Send to post your comment\.<\/p>/);
+assert.match(html,/<textarea[^>]+aria-describedby="comment-help"/);
 assert.match(html,/<div class="composer">[\s\S]*<textarea[\s\S]*<button id="send-comment"/);
 assert.match(script,/Messages are not resent automatically/);
 """)

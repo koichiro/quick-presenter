@@ -122,6 +122,7 @@ export function mountAudience({
   let sequence = 0;
   let pending = null;
   let timeout;
+  let connectionTimeout;
   const updateControls = () => {
     reactions.forEach((button) => {
       button.disabled = !authenticated || !available || pending !== null;
@@ -153,6 +154,7 @@ export function mountAudience({
     }
     authenticated = false;
     available = false;
+    clearTimeout(connectionTimeout);
     clearPending();
     retry.hidden = true;
     status.textContent = "Connecting…";
@@ -181,7 +183,10 @@ export function mountAudience({
         return;
       }
       if (response.type === "welcome" || response.type === "state") {
-        if (response.type === "welcome") authenticated = true;
+        if (response.type === "welcome") {
+          clearTimeout(connectionTimeout);
+          authenticated = true;
+        }
         available = response.available === true;
         status.textContent =
           authenticated && available ? "Connected to the presentation." : "Presenter unavailable.";
@@ -205,6 +210,7 @@ export function mountAudience({
     });
     current.addEventListener("close", () => {
       if (socket !== current) return;
+      clearTimeout(connectionTimeout);
       authenticated = false;
       available = false;
       clearPending();
@@ -216,20 +222,51 @@ export function mountAudience({
       if (socket === current)
         status.textContent = "Unable to connect. Check your network and try again.";
     });
+    connectionTimeout = setTimeout(() => {
+      if (socket !== current || authenticated) return;
+      clearTimeout(connectionTimeout);
+      // Fence late open/message/close callbacks before releasing the old socket.
+      socket = null;
+      authenticated = false;
+      available = false;
+      clearPending();
+      status.textContent = "Connection timed out. Check your network and reconnect.";
+      retry.hidden = false;
+      current.close();
+    }, 10000);
     return current;
   };
   const validateDraft = () => {
     const encoder = new TextEncoder();
+    const validText = (value, scalars, bytes) => {
+      const chars = [...value];
+      return (
+        chars.length <= scalars &&
+        encoder.encode(value).length <= bytes &&
+        chars.every((char) => {
+          const point = char.codePointAt(0);
+          return (
+            !(point >= 0xd800 && point <= 0xdfff) &&
+            (!(point < 32 || (point >= 127 && point <= 159)) || ["\r", "\n", "\t"].includes(char))
+          );
+        })
+      );
+    };
+    // Match the contract's Unicode 15.1 White_Space set, including its BOM distinction.
+    const hasBody =
+      /[^\t-\r\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/u.test(
+        messageField.value,
+      );
     messageField.setCustomValidity(
-      messageField.value.trim().length === 0
+      !hasBody
         ? "Enter a comment."
-        : [...messageField.value].length > 200 || encoder.encode(messageField.value).length > 800
-          ? "Use up to 200 characters and 800 UTF-8 bytes."
+        : !validText(messageField.value, 200, 800)
+          ? "Use up to 200 characters and 800 UTF-8 bytes, without unsupported characters."
           : "",
     );
     nickname.setCustomValidity(
-      [...nickname.value].length > 32 || encoder.encode(nickname.value).length > 128
-        ? "Use up to 32 characters and 128 UTF-8 bytes."
+      !validText(nickname.value, 32, 128)
+        ? "Use up to 32 characters and 128 UTF-8 bytes, without unsupported characters."
         : "",
     );
     return messageField.validity.valid && nickname.validity.valid;
