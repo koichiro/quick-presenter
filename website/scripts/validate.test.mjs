@@ -606,7 +606,7 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     for (const asset of ['interactive-ai-short.mp4', 'agentic-presentation-demo.mp4', 'kokoro-demo.mp4']) {
       assert.ok(html.includes(asset));
     }
-    assert.match(html, /Stable v3\.0\.0/);
+    assert.match(html, /Quick Presenter · 3.0 series/);
     assert.match(html, /<h3>Windows<\/h3>\s*<p>[^\n]*Microsoft Store 3\.0\.1[^\n]*Audience Live/);
     assert.match(html, /<strong>Mac App Store 3\.0\.0<\/strong>[^\n]*Audience Live/);
     assert.match(html, /href="https:\/\/apps\.microsoft\.com\/detail\/9N913S9NJ6D1"/);
@@ -614,8 +614,8 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     assert.doesNotMatch(html, /releases\/tag\/v3\.0\.0-rc\.1/);
     assert.match(html, /Ubuntu amd64/);
     assert.match(html, /Apple silicon|Appleシリコン/i);
-    assert.match(html, /releases\/download\/v3\.0\.0\/QuickPresenter-3\.0\.0\.dmg/);
-    assert.match(html, /releases\/download\/v3\.0\.0\/quick-presenter_3\.0\.0_amd64\.deb/);
+    assert.match(html, /releases\/download\/v3\.0\.1\/QuickPresenter-3\.0\.1\.dmg/);
+    assert.match(html, /releases\/download\/v3\.0\.1\/quick-presenter_3\.0\.1_amd64\.deb/);
     assert.doesNotMatch(html, /quick-presenter\/(?:blob|tree)\/v2\.5\.0\//);
     assert.match(html, /GPL-3\.0-only/);
     assert.match(html, /Apache-2\.0/);
@@ -627,12 +627,12 @@ test('localized setup pages distinguish install channels and include Relay ticke
   for (const locale of ['en', 'ja']) {
     const prefix = locale === 'ja' ? 'ja/' : '';
     const guide = await readFile(join(dist, prefix, 'guides/interactive-ai/index.html'), 'utf8');
-    assert.match(guide, /3\.0\.0/);
+    assert.match(guide, /GitHub(?:の| )3\.0\.1/);
     assert.match(guide, /Microsoft Store[^。.<]*3\.0\.1/);
     assert.match(guide, /Mac App Store(?:版は| )3\.0\.0/);
     assert.match(guide, /blob\/[0-9a-f]{40}\/docs\/CLI\.md#installation/);
     const audience = await readFile(join(dist, prefix, 'audience-live/index.html'), 'utf8');
-    assert.match(audience, /3\.0\.1/);
+    assert.match(audience, /3\.0\.1 from the GitHub downloads|GitHub版3\.0\.1/);
     assert.match(audience, /3\.0\.0 from the Mac App Store|Mac App Store版3\.0\.0/);
     assert.ok(audience.includes(`href="/${prefix}#download"`));
     const setup = audience.match(/<ol class="live-setup">([\s\S]*?)<\/ol>/)[1];
