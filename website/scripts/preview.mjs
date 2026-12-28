@@ -14,6 +14,7 @@ const contentTypes = {
   ".pdf": "application/pdf",
   ".js": "text/javascript; charset=utf-8",
   ".mp4": "video/mp4",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".gif": "image/gif",
   ".html": "text/html; charset=utf-8",
