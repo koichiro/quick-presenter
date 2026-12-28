@@ -6,12 +6,13 @@ if ! command -v cargo-audit >/dev/null 2>&1 && ! cargo audit --version >/dev/nul
   exit 1
 fi
 
-# The v3.0.1 release may use the upstream correction for the already published
-# zbus 5.19.1 fix while RustSec/advisory-db#3841 is pending. All other releases
-# and findings use the standard database.
-if [[ "$(awk -F '"' '/^version = / { print $2; exit }' Cargo.toml)" != 3.0.1 ]]; then
-  exec cargo audit
-fi
+# Versions 3.0.1 and 3.0.2 may use the upstream correction for the already
+# published zbus 5.19.1 fix while RustSec/advisory-db#3841 is pending.
+# All other versions and findings use the standard database.
+case "$(awk -F '"' '/^version = / { print $2; exit }' Cargo.toml)" in
+  3.0.1|3.0.2) ;;
+  *) exec cargo audit ;;
+esac
 
 audit_dir="$(mktemp -d)"
 trap 'rm -rf -- "$audit_dir"' EXIT
@@ -35,7 +36,7 @@ finding = findings[0]
 if (finding["advisory"]["id"], finding["package"]["name"], finding["package"]["version"]) != (
     "RUSTSEC-2026-0724", "zbus", "5.19.1"
 ):
-    sys.exit("The audit finding is outside the approved v3.0.1 correction.")
+    sys.exit("The audit finding is outside the approved zbus 5.19.1 correction.")
 PY
 
 git clone --quiet --depth 1 https://github.com/RustSec/advisory-db.git "$audit_dir/db"
