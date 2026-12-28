@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.1 — Unreleased
+## [3.0.1](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.1) — 2026-12-28
 
 ### Fixed
 
