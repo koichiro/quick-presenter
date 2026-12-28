@@ -15,10 +15,16 @@
 
 **PDF slides, presenter notes, and live audience interaction.**
 
-Quick Presenter plays prepared PDF slide decks in separate presenter and audience
-windows. The presenter sees the current slide, next-slide preview, speaker notes,
-timer, clock, and page status. Keyboard navigation, fullscreen, blackout, and
-saved window placement keep the presentation close at hand.
+Quick Presenter displays your PDF slides in a separate audience window while
+you see your speaker notes, the next slide, and a timer.
+
+With **Audience Live**, attendees scan a QR code and use their phone’s browser
+to send comments and emoji reactions. They appear right over your PDF slides.
+Attendees don’t need to install an app.
+
+Keyboard navigation, fullscreen, blackout, and saved window placement help you
+control the presentation. In Presenter View, you can also see the current slide,
+clock, and page status.
 
 The bundled `qp` CLI lets scripts and external AI agents read slide text and
 notes, control playback, and watch presentation changes. Quick Presenter handles
@@ -26,23 +32,18 @@ PDF display and presentation state; your integration supplies interpretation,
 narration, or other automation. The app does not create slides or bundle an AI
 model or TTS engine.
 
-Version **3.0.0** introduces **Audience Live**: attendees join from a browser
-with a QR code and send reactions and comments that appear over your slides.
-Use local LAN hosting or configure a compatible remote relay. PDF playback,
-presenter notes, and the existing `qp` CLI remain at the center of the app.
+Find the 3.0 series downloads for macOS Apple silicon (DMG) and Ubuntu amd64
+(DEB) on [GitHub Releases](https://github.com/koichiro/quick-presenter/releases).
+See [Install](#install) for Store editions and platform requirements.
 
-**Release status:** [v3.0.0](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0)
-is the stable GitHub release for macOS Apple silicon (DMG) and Ubuntu amd64 (DEB).
-Mac App Store and Microsoft Store updates follow their own review and rollout
-schedules. Check your installed version for Audience Live support.
-See the [changelog](CHANGELOG.md) for changes and release limitations.
+<a name="audience-live-in-v3-0-0"></a>
 
-## Audience Live in v3.0.0
+## Audience Live
 
-Bring audience responses into a PDF presentation without distributing the deck
-or speaker notes. Attendees scan the join QR code and use their browser to send
-thumbs-up, heart, applause, laugh, and question reactions, plus short comments.
-The presenter sees the connection count, recent reactions, and comment history.
+Use a local LAN session or connect through a compatible remote relay. The
+presenter sees the connection count, recent reactions, and comment history.
+Attendees can send thumbs-up, heart, applause, laugh, and question reactions
+without receiving the deck or speaker notes.
 
 ### Flowing comments
 
