@@ -1,6 +1,22 @@
 # Changelog
 
-## 3.0.0 — Unreleased
+## 3.0.1 — Unreleased
+
+### Fixed
+
+- Declare per-monitor DPI awareness for Windows so presenter windows scale
+  correctly when moved between displays.
+
+### Changed
+
+- Add a privacy policy link under About Quick Presenter.
+
+### Security
+
+- Update the Linux D-Bus dependencies to the upstream fixes for
+  [RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724.html).
+
+## [3.0.0](https://github.com/koichiro/quick-presenter/releases/tag/v3.0.0) — 2026-12-24
 
 ### Added
 
