@@ -608,11 +608,12 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     }
     assert.match(html, /Stable v3\.0\.0/);
     assert.match(html, /<h3>Windows<\/h3>\s*<p>[^\n]*Microsoft Store 3\.0\.1[^\n]*Audience Live/);
+    assert.match(html, /<strong>Mac App Store 3\.0\.0<\/strong>[^\n]*Audience Live/);
     assert.match(html, /href="https:\/\/apps\.microsoft\.com\/detail\/9N913S9NJ6D1"/);
     assert.match(html, /releases\/tag\/v3\.0\.0"/);
     assert.doesNotMatch(html, /releases\/tag\/v3\.0\.0-rc\.1/);
     assert.match(html, /Ubuntu amd64/);
-    assert.match(html, /Apple Silicon/);
+    assert.match(html, /Apple silicon|Appleシリコン/i);
     assert.match(html, /releases\/download\/v3\.0\.0\/QuickPresenter-3\.0\.0\.dmg/);
     assert.match(html, /releases\/download\/v3\.0\.0\/quick-presenter_3\.0\.0_amd64\.deb/);
     assert.doesNotMatch(html, /quick-presenter\/(?:blob|tree)\/v2\.5\.0\//);
@@ -628,10 +629,11 @@ test('localized setup pages distinguish install channels and include Relay ticke
     const guide = await readFile(join(dist, prefix, 'guides/interactive-ai/index.html'), 'utf8');
     assert.match(guide, /3\.0\.0/);
     assert.match(guide, /Microsoft Store[^。.<]*3\.0\.1/);
-    assert.match(guide, /2\.5\.0/);
+    assert.match(guide, /Mac App Store(?:版は| )3\.0\.0/);
     assert.match(guide, /blob\/[0-9a-f]{40}\/docs\/CLI\.md#installation/);
     const audience = await readFile(join(dist, prefix, 'audience-live/index.html'), 'utf8');
     assert.match(audience, /3\.0\.1/);
+    assert.match(audience, /3\.0\.0 from the Mac App Store|Mac App Store版3\.0\.0/);
     assert.ok(audience.includes(`href="/${prefix}#download"`));
     const setup = audience.match(/<ol class="live-setup">([\s\S]*?)<\/ol>/)[1];
     const activation = setup.indexOf(`help?lang=${locale}#ticket-setup`);
