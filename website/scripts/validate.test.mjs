@@ -152,7 +152,10 @@ test("preview serves video metadata and seek ranges", { timeout: 10000 }, async 
     const [line] = await once(lines, "line");
     const base = line.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
     assert.ok(base, line);
-    for (const asset of ["assets/kokoro-demo.mp4", "assets/agentic-presentation-demo.mp4", "assets/interactive-ai-short.mp4"]) {
+    for (const asset of [
+      "assets/kokoro-demo.mp4", "assets/agentic-presentation-demo.mp4", "assets/interactive-ai-short.mp4",
+      "assets/audience-live/audience-live-promo-en.mp4", "assets/audience-live/audience-live-promo-ja.mp4",
+    ]) {
       const url = `${base}${asset}`;
       const info = await stat(join(dist, asset));
       const head = await fetch(url, { method: "HEAD" });
@@ -620,6 +623,31 @@ test('homepages lead with the adopted Audience Live copy and preserve legacy des
     assert.match(html, /GPL-3\.0-only/);
     assert.match(html, /Apache-2\.0/);
     assert.doesNotMatch(html, /href="https:\/\/shop\./);
+  }
+});
+
+test("Audience Live pages expose a localized, on-demand promo and its direct MP4 link", async () => {
+  for (const [locale, prefix] of [["en", ""], ["ja", "ja/"]]) {
+    const html = await readFile(join(dist, prefix, "audience-live/index.html"), "utf8");
+    const section = html.match(/<section[^>]+id="promo-demo"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section, locale);
+    const video = section.match(/<video\b[^>]*>/)?.[0];
+    assert.ok(video);
+    const asset = `assets/audience-live/audience-live-promo-${locale}`;
+    assert.deepEqual(attributes(video), {
+      class: "live-promo-video", preload: "none", width: "1920", height: "1080",
+      poster: `/${asset}.webp`, "aria-labelledby": "promo-demo-title",
+      "aria-describedby": "promo-demo-description",
+    });
+    assert.match(video, /\bcontrols\b/);
+    assert.match(video, /\bplaysinline\b/);
+    assert.doesNotMatch(video, /\bautoplay\b/);
+    assert.ok(section.includes(`<source src="/${asset}.mp4" type="video/mp4" />`));
+    assert.ok(section.includes(`href="/${asset}.mp4"`));
+    assert.ok(html.includes('href="#promo-demo"'));
+    for (const extension of ["mp4", "webp"]) {
+      assert.ok((await stat(join(dist, `${asset}.${extension}`))).size > 0);
+    }
   }
 });
 

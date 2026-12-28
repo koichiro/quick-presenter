@@ -43,6 +43,7 @@
 .live-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .live-badges span { color: var(--accent-strong); background: var(--accent-soft); padding: 5px 10px; border-radius: 5px; font-size: .875rem; font-weight: 700; }
 .live-demo { margin: 24px 0; min-width: 0; }
+.live-promo-video { display: block; width: 100%; max-width: 960px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--ink); }
 .live-demo img { width: 100%; height: auto; border-radius: 8px; }
 .live-demo figcaption { margin-top: 18px; }
 .live-page button, .homepage .live-playback { font: inherit; font-weight: 700; padding: 10px 16px; cursor: pointer; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent-strong); background: var(--surface); }
